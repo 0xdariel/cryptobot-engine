@@ -1,0 +1,71 @@
+# cryptobot-engine default configuration
+engine:
+  mode: live          # live | paper | backtest
+  tick_interval: 5    # seconds between strategy ticks
+  max_open_positions: 10
+
+exchanges:
+  uniswap:
+    enabled: true
+    chain: ethereum
+    rpc_url: ${ETH_RPC_URL}
+    slippage_bps: 50   # 0.5%
+    gas_limit: 300000
+  jupiter:
+    enabled: true
+    chain: solana
+    rpc_url: ${SOLANA_RPC_URL}
+    slippage_bps: 100
+
+strategies:
+  sniper:
+    enabled: false
+    min_liquidity_eth: 5.0
+    max_buy_amount_eth: 0.1
+    auto_sell_multiplier: 2.0
+    filters:
+      min_holders: 50
+      max_buy_tax: 5.0
+      max_sell_tax: 5.0
+
+  grid:
+    enabled: false
+    symbol: ETH/USDC
+    lower_price: 1800
+    upper_price: 2200
+    grid_count: 20
+    amount_per_grid: 50   # USDC
+
+  dca:
+    enabled: false
+    symbol: ETH/USDC
+    buy_amount: 100       # USDC per buy
+    interval_hours: 24
+    price_drop_extra_buy_pct: 10
+
+  arbitrage:
+    enabled: false
+    min_profit_bps: 30   # 0.3% minimum profit
+    max_trade_size_eth: 1.0
+    pairs:
+      - ETH/USDC
+      - ETH/USDT
+
+risk:
+  max_portfolio_risk_pct: 2.0    # max 2% of portfolio per trade
+  stop_loss_pct: 10.0
+  take_profit_pct: 20.0
+  max_drawdown_pct: 15.0
+  max_daily_loss_usd: 500.0
+  cooldown_after_loss_seconds: 300
+
+data:
+  price_feed: coingecko   # coingecko | chainlink | dextools
+  history_source: binance
+  cache_ttl_seconds: 30
+
+backtest:
+  start_date: "2025-01-01"
+  end_date: "2025-12-31"
+  initial_capital: 10000.0
+  fee_bps: 30
